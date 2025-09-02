@@ -57,7 +57,6 @@ const rules = {
   // Stylistic rules
   '@stylistic/comma-dangle': 'off',
   '@stylistic/no-multiple-empty-lines': ['error', { max: 2 }],
-  '@stylistic/indent': 'off',
 
   // Import rules
   'import/newline-after-import': ['error', { count: 2 }],
