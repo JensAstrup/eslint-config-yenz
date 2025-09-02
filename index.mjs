@@ -57,6 +57,7 @@ const rules = {
   // Stylistic rules
   '@stylistic/comma-dangle': 'off',
   '@stylistic/no-multiple-empty-lines': ['error', { max: 2 }],
+'@stylistic/indent': ['error', 2], 
 
   // Import rules
   'import/newline-after-import': ['error', { count: 2 }],
@@ -85,7 +86,6 @@ const rules = {
   // Core ESLint rules
   'brace-style': ['error', 'stroustrup'],
   'dot-notation': 'error',
-  'indent': ['error', 2],
   'linebreak-style': ['error', 'unix'],
   'no-case-declarations': 'off',
   'no-console': ['error', { allow: ['error', 'warn'] }],
