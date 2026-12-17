@@ -2,7 +2,7 @@ import js from '@eslint/js'
 import stylistic from '@stylistic/eslint-plugin'
 import typescriptEslint from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
-import importPlugin from 'eslint-plugin-import'
+import importPlugin from 'eslint-plugin-import-x'
 import jest from 'eslint-plugin-jest'
 import perfectionist from 'eslint-plugin-perfectionist'
 import yenz from 'eslint-plugin-yenz'
@@ -13,7 +13,7 @@ const plugins = {
   'import': importPlugin,
   'jest': jest,
   'perfectionist': perfectionist,
-  'yenz': yenz
+  ...yenz.configs.all.plugins
 }
 
 const languageOptions = {
@@ -103,9 +103,9 @@ const rules = {
   'quotes': ['error', 'single'],
   'semi': ['error', 'never'],
 
-  // Custom plugin rules
-  'yenz/no-loops': 'error',
-  'yenz/type-ordering': 'error'
+  // Custom plugin rules (configs.all omits some rules; enable explicitly)
+  ...yenz.configs.all.rules,
+  'yenz/export-at-end-of-file': 'error'
 }
 
 // Export full config
