@@ -55,9 +55,19 @@ const rules = {
   '@typescript-eslint/unbound-method': 'off',
 
   // Stylistic rules
-  '@stylistic/comma-dangle': 'off',
+  '@stylistic/brace-style': ['error', 'stroustrup'],
+  '@stylistic/comma-dangle': ['error', 'never'],
+  '@stylistic/eol-last': ['error', 'always'],
+  '@stylistic/indent': ['error', 2],
+  '@stylistic/linebreak-style': ['error', 'unix'],
   '@stylistic/no-multiple-empty-lines': ['error', { max: 2 }],
-  '@stylistic/indent': ['error', 2], 
+  '@stylistic/no-trailing-spaces': 'warn',
+  '@stylistic/padding-line-between-statements': ['error',
+    { blankLine: 'always', prev: 'function', next: '*' },
+    { blankLine: 'always', prev: '*', next: 'function' }
+  ],
+  '@stylistic/quotes': ['error', 'single'],
+  '@stylistic/semi': ['error', 'never'],
 
   // Import rules
   'import/newline-after-import': ['error', { count: 2 }],
@@ -84,24 +94,14 @@ const rules = {
   'perfectionist/sort-union-types': 'off',
 
   // Core ESLint rules
-  'brace-style': ['error', 'stroustrup'],
   'dot-notation': 'error',
-  'linebreak-style': ['error', 'unix'],
   'no-case-declarations': 'off',
   'no-console': ['error', { allow: ['error', 'warn'] }],
-  'eol-last': ['error', 'always'],
   'no-magic-numbers': ['error', {
     ignoreArrayIndexes: true,
     ignore: [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 60, 100]  // 60 is often used for seconds, 100 is often used for percentage
   }],
-  'no-trailing-spaces': 'warn',
   'no-use-before-define': 'off',
-  'padding-line-between-statements': ['error', 
-    { blankLine: 'always', prev: 'function', next: '*' },
-    { blankLine: 'always', prev: '*', next: 'function' }
-  ],
-  'quotes': ['error', 'single'],
-  'semi': ['error', 'never'],
 
   // Custom plugin rules (configs.all omits some rules; enable explicitly)
   ...yenz.configs.all.rules,
